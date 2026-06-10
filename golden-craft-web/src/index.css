@@ -1,0 +1,213 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Luxurious Interior Design System */
+@layer base {
+  :root {
+    /* Dark gradient backgrounds */
+    --background: 0 0% 4%;
+    --background-secondary: 0 0% 8%;
+    --foreground: 0 0% 95%;
+    
+    /* Gold accent system */
+    --gold: 51 100% 50%;
+    --gold-light: 45 100% 58%;
+    --gold-dark: 42 100% 45%;
+    --gold-muted: 45 85% 65%;
+    
+    /* Card and surface colors */
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 95%;
+    --card-hover: 0 0% 10%;
+    
+    /* Text hierarchy */
+    --text-primary: 0 0% 95%;
+    --text-secondary: 0 0% 75%;
+    --text-muted: 0 0% 60%;
+    
+    /* Interactive elements */
+    --border: 0 0% 15%;
+    --border-hover: 51 100% 50%;
+    --input: 0 0% 12%;
+    --ring: 51 100% 50%;
+    
+    /* Gradients */
+    --gradient-dark: linear-gradient(135deg, hsl(0 0% 2%) 0%, hsl(0 0% 12%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(51 100% 50%) 0%, hsl(45 100% 58%) 100%);
+    --gradient-overlay: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.4));
+    
+    /* Shadows */
+    --shadow-gold: 0 4px 20px hsl(51 100% 50% / 0.3);
+    --shadow-card: 0 8px 25px rgba(0,0,0,0.5);
+    --shadow-large: 0 20px 40px rgba(0,0,0,0.6);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    
+    --radius: 16px;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-poppins;
+    background: var(--gradient-dark);
+    min-height: 100vh;
+  }
+
+  /* Fade in animation */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: var(--transition-smooth);
+  }
+
+  .fade-in.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer components {
+  /* Button system */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-medium transition-all duration-300 cursor-pointer border-0;
+  }
+  
+  .btn-gold {
+    background: var(--gradient-gold);
+    @apply text-black hover:scale-105;
+    box-shadow: var(--shadow-gold);
+  }
+  
+  .btn-gold:hover {
+    box-shadow: 0 6px 25px hsl(51 100% 50% / 0.4);
+    transform: translateY(-2px) scale(1.02);
+  }
+  
+  .btn-outline {
+    @apply border-2 border-gold text-gold bg-transparent hover:bg-gold hover:text-black;
+  }
+
+  /* Card system */
+  .card {
+    @apply bg-card rounded-2xl p-6 transition-all duration-300;
+    box-shadow: var(--shadow-card);
+    border: 1px solid hsl(var(--border));
+  }
+  
+  .card:hover {
+    @apply bg-card-hover transform scale-105;
+    box-shadow: var(--shadow-large);
+    border-color: hsl(var(--gold) / 0.3);
+  }
+
+  /* Stats display */
+  .stats-grid {
+    @apply grid grid-cols-1 md:grid-cols-3 gap-6;
+  }
+  
+  .stat-item {
+    @apply text-center;
+  }
+  
+  .stat-number {
+    @apply text-3xl font-bold text-gold mb-1;
+  }
+  
+  .stat-label {
+    @apply text-text-secondary text-sm;
+  }
+
+  /* Typography system */
+  .heading-xl {
+    @apply text-4xl md:text-6xl font-black tracking-tight;
+  }
+  
+  .heading-lg {
+    @apply text-3xl md:text-5xl font-bold;
+  }
+  
+  .heading-md {
+    @apply text-2xl md:text-3xl font-semibold;
+  }
+  
+  .text-gold {
+    color: hsl(var(--gold));
+  }
+  
+  .text-gold-light {
+    color: hsl(var(--gold-light));
+  }
+
+  /* Layout utilities */
+  .container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  .section {
+    @apply py-16 md:py-24;
+  }
+
+  /* Image effects */
+  .image-hover {
+    @apply transition-transform duration-300 hover:scale-110;
+  }
+  
+  /* Navigation */
+  .nav-link {
+    @apply text-foreground hover:text-gold transition-colors duration-300 relative;
+  }
+  
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-gold transition-all duration-300;
+  }
+  
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+
+  /* Accordion */
+  .accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+  }
+  
+  .accordion-content.open {
+    max-height: 300px;
+  }
+
+  /* Mobile menu */
+  .mobile-menu {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+  }
+  
+  .mobile-menu.open {
+    transform: translateX(0);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
