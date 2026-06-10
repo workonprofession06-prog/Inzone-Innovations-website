@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact Us - Get in touch with our team">
+    <title>Contact Us</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* HERO SECTION */
+        .contact-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+                url('https://images.unsplash.com/photo-1423666639041-f56000c27a9a?w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .contact-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            backdrop-filter: blur(2px);
+        }
+
+        .contact-hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-hero h1 {
+            font-size: 48px;
+            color: #fff;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .contact-hero h1 span {
+            color: #FFD700;
+        }
+
+        .contact-hero .breadcrumb {
+            font-size: 14px;
+            color: #fff;
+            font-weight: 400;
+        }
+
+        /* MAIN SECTION */
+        .contact-wrapper {
+            background: #f3f3f3;
+            padding: 80px 20px;
+        }
+
+        .contact-container {
+            max-width: 1215px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        /* LEFT FORM */
+        .contact-form-box {
+            background: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .contact-form-box form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-form-box label {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .contact-form-box input,
+        .contact-form-box textarea {
+            width: 100%;
+            padding: 15px 18px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            background: #fff;
+            color: #333;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .contact-form-box input::placeholder,
+        .contact-form-box textarea::placeholder {
+            color: #999;
+        }
+
+        .contact-form-box input:focus,
+        .contact-form-box textarea:focus {
+            outline: none;
+            border-color: #FFD700;
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.1);
+        }
+
+        .contact-form-box textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .send-btn {
+            background: #FFD700;
+            color: #000;
+            padding: 15px 35px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            border: none;
+            transition: all 0.3s ease;
+            align-self: flex-start;
+            text-transform: uppercase;
+        }
+
+        .send-btn:hover {
+            background: #FFC700;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
+        }
+
+        /* RIGHT INFO SECTION */
+        .contact-info-box {
+            padding-top: 10px;
+        }
+
+        .contact-info-box .section-label {
+            color: #FFD700;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-info-box h2 {
+            color: #222;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .contact-info-box .description {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 35px;
+            font-size: 15px;
+        }
+
+        /* ICON LIST */
+        .info-item {
+            display: flex;
+            gap: 18px;
+            margin-bottom: 28px;
+            align-items: flex-start;
+        }
+
+        .info-item .icon {
+            width: 45px;
+            height: 45px;
+            background: #FFD700;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .info-item .content h4 {
+            color: #222;
+            margin-bottom: 5px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .info-item .content p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* SOCIAL ICONS */
+        .follow-section {
+            margin-top: 40px;
+        }
+
+        .follow-title {
+            font-size: 16px;
+            color: #222;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background: #FFD700;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 18px;
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4);
+        }
+
+        /* MAP SECTION */
+        .map-section {
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+        }
+
+        .map-section img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 968px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .contact-hero h1 {
+                font-size: 36px;
+            }
+
+            .contact-info-box h2 {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .contact-hero {
+                height: 250px;
+            }
+
+            .contact-hero h1 {
+                font-size: 28px;
+            }
+
+            .contact-wrapper {
+                padding: 50px 15px;
+            }
+
+            .contact-form-box {
+                padding: 30px 20px;
+            }
+
+            .send-btn {
+                width: 100%;
+            }
+
+            .map-section {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HERO SECTION -->
+    <section class="contact-hero">
+        <div class="contact-hero-content">
+            <h1><span>Contact</span> Us</h1>
+            <p class="breadcrumb">Home / Contact Us</p>
+        </div>
+    </section>
+
+    <!-- MAIN CONTACT SECTION -->
+    <section class="contact-wrapper">
+        <div class="contact-container">
+
+            <!-- LEFT FORM -->
+            <div class="contact-form-box">
+                <form>
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" placeholder="Your Name" required>
+
+                    <label for="email">Your Email</label>
+                    <input type="email" id="email" placeholder="Your Email" required>
+
+                    <label for="subject">Your Subject</label>
+                    <input type="text" id="subject" placeholder="Subject" required>
+
+                    <label for="message">Your Message</label>
+                    <textarea id="message" placeholder="Message"></textarea>
+
+                    <button type="submit" class="send-btn">Send Message</button>
+                </form>
+            </div>
+
+            <!-- RIGHT INFO -->
+            <div class="contact-info-box">
+                <p class="section-label">Contact Us</p>
+                <h2>Get In Touch</h2>
+                <p class="description">
+                    Ready to transform your space? Get in touch with our team today and let us help bring your vision to
+                    life with our expert interior design services.
+                </p>
+
+                <div class="info-item">
+                    <div class="icon">📞</div>
+                    <div class="content">
+                        <h4>Call Us</h4>
+                        <p>+91-86920 26786<br>+91-99168 37190</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="icon">✉️</div>
+                    <div class="content">
+                        <h4>Email Us</h4>
+                        <p>project@livizone.com</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="icon">🌐</div>
+                    <div class="content">
+                        <h4>Website</h4>
+                        <p>www.livizone.com</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="icon">📍</div>
+                    <div class="content">
+                        <h4>Address</h4>
+                        <p>B5, 1st Floor, Radharaman Hsg. Soc.,<br>90 Feet Road, Mumbai–400072</p>
+                    </div>
+                </div>
+
+                <div class="follow-section">
+                    <h4 class="follow-title">Follow Us On</h4>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook">📘</a>
+                        <a href="#" aria-label="Twitter">🐦</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="LinkedIn">💼</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAP SECTION -->
+    <section class="map-section">
+            <img src="assets/images/map-placeholder.jpg" alt="Office Location">
+    </section>
+
+</body>
+
+</html>

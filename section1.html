@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Portfolio - Commercial Interior Design</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="portfolio.css">
+
+    <style>
+        /* ===========================
+   RESET & BASE STYLES
+   =========================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #131313;
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+/* ===========================
+   PORTFOLIO SECTION
+   =========================== */
+.portfolio-section {
+    background-color: #131313;
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    padding: 60px 40px;
+    min-height: 100vh;
+    position: relative;
+}
+
+.container {
+    max-width: 1215px;
+    margin: 0 auto;
+}
+
+/* ===========================
+   TOP LABEL
+   =========================== */
+.section-label {
+    margin-bottom: 15px;
+}
+
+.label-text {
+    font-size: 13px;
+    font-weight: 400;
+    color: #d4d4d4;
+    letter-spacing: 0.5px;
+}
+
+/* ===========================
+   HEADING WRAPPERS WITH VERTICAL LINES
+   =========================== */
+.heading-wrapper,
+.subheading-wrapper {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.heading-line {
+    width: 4px;
+    min-width: 4px;
+    height: 38px;
+    background-color: #ffd700;
+    border-radius: 2px;
+    flex-shrink: 0;
+    margin-top: 5px;
+}
+
+.subheading-wrapper .heading-line {
+    height: 82px;
+    background-color: #f9f9f9;
+}
+
+/* ===========================
+   MAIN HEADING
+   =========================== */
+.main-heading {
+    font-size: 35px;
+    font-weight: 700;
+    color: #ffd700;
+    margin-bottom: 0;
+    letter-spacing: 0.5px;
+    line-height: 1.3;
+    max-width: 650px;
+}
+
+.heading-wrapper {
+    margin-bottom: 45px;
+}
+
+/* ===========================
+   IMAGE CARDS
+   =========================== */
+.image-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-bottom: 50px;
+}
+
+.card {
+    border-radius: 18px;
+    border: 2px solid #ffffff;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    aspect-ratio: 16/10;
+    cursor: pointer;
+    position: relative;
+}
+
+.card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.card:hover img {
+    transform: scale(1.08);
+}
+
+/* ===========================
+   BOTTOM SECTION
+   =========================== */
+.bottom-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+}
+
+.subheading-wrapper {
+    flex: 1;
+}
+
+/* ===========================
+   SUB-HEADING
+   =========================== */
+.sub-heading {
+    font-size: 32px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.4;
+    max-width: 600px;
+    margin: 0;
+}
+
+.sub-heading .highlight {
+    color: #ffd700;
+}
+
+/* ===========================
+   BUTTONS
+   =========================== */
+.button-group {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.btn {
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 13px 32px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+}
+
+.btn-primary {
+    background-color: #ffd700;
+    color: #ffffff;
+    border: 2px solid #ffd700;
+}
+
+.btn-primary:hover {
+    background-color: #ffd700;
+    box-shadow: 0 6px 20px rgba(206, 179, 3, 0.4);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: #ffffff;
+    color: #ffd700;
+    border: 2px solid #ffd700;
+}
+
+.btn-secondary:hover {
+    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.3);
+    background-color: #f9f9f9;
+    transform: translateY(-2px);
+}
+
+/* ===========================
+   RESPONSIVE DESIGN
+   =========================== */
+
+/* Large Tablet */
+@media (max-width: 1200px) {
+    .main-heading {
+        font-size: 32px;
+    }
+
+    .sub-heading {
+        font-size: 28px;
+    }
+
+    .heading-line {
+        height: 70px;
+    }
+
+    .subheading-wrapper .heading-line {
+        height: 60px;
+    }
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+    .portfolio-section {
+        padding: 50px 30px;
+    }
+
+    .main-heading {
+        font-size: 30px;
+    }
+
+    .heading-wrapper {
+        margin-bottom: 35px;
+    }
+
+    .sub-heading {
+        font-size: 26px;
+    }
+
+    .heading-line {
+        height: 60px;
+    }
+
+    .subheading-wrapper .heading-line {
+        height: 55px;
+    }
+
+    .image-cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        margin-bottom: 40px;
+    }
+
+    .bottom-section {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+    }
+
+    .button-group {
+        align-self: flex-end;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .portfolio-section {
+        padding: 40px 20px;
+    }
+
+    .main-heading {
+        font-size: 26px;
+    }
+
+    .heading-wrapper {
+        margin-bottom: 30px;
+        gap: 12px;
+    }
+
+    .sub-heading {
+        font-size: 22px;
+    }
+
+    .heading-line {
+        width: 3px;
+        height: 50px;
+    }
+
+    .subheading-wrapper {
+        gap: 12px;
+    }
+
+    .subheading-wrapper .heading-line {
+        height: 50px;
+    }
+
+    .image-cards {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        margin-bottom: 35px;
+    }
+
+    .bottom-section {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 25px;
+    }
+
+    .button-group {
+        flex-direction: column;
+        width: 100%;
+        align-self: stretch;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .label-text {
+        font-size: 12px;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+    .portfolio-section {
+        padding: 30px 15px;
+    }
+
+    .main-heading {
+        font-size: 22px;
+    }
+
+    .sub-heading {
+        font-size: 18px;
+    }
+
+    .heading-line {
+        height: 45px;
+    }
+
+    .subheading-wrapper .heading-line {
+        height: 45px;
+    }
+
+    .btn {
+        padding: 12px 26px;
+        font-size: 14px;
+    }
+}
+    </style>
+</head>
+
+<body>
+    
+    <section class="portfolio-section">
+        <div class="container">
+            <!-- Top Label -->
+            <div class="section-label">
+                <span class="label-text">Our Portfolio</span>
+            </div>
+
+            <!-- Main Heading with Vertical Line -->
+            <div class="heading-wrapper">
+                <span class="heading-line"></span>
+                <h1 class="main-heading">Take a Glimpse of What We Deliver</h1>
+            </div>
+
+            <!-- Three Image Cards -->
+            <div class="image-cards">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&h=600&fit=crop"
+                        alt="Modern office workspace">
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&h=600&fit=crop"
+                        alt="Springboard reception interior">
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=800&h=600&fit=crop"
+                        alt="Colourful lobby area with plants">
+                </div>
+            </div>
+
+            <!-- Bottom Section: Sub-heading and Buttons -->
+            <div class="bottom-section">
+                <div class="subheading-wrapper">
+                    <span class="heading-line"></span>
+                    <h2 class="sub-heading">
+                        Unleash Your Brand's Potential & Transform <span class="highlight">Your Commercial Space</span>
+                    </h2>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-primary">View All Projects</button>
+                    <button class="btn btn-secondary">Talk To Us</button>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>

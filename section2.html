@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Livizone Innovations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ===========================
+   RESET & BASE STYLES
+   =========================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #121212;
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+/* ===========================
+   ABOUT SECTION
+   =========================== */
+.about-section {
+    background-color: #121212;
+    padding: 80px 32px;
+    min-height: 100vh;
+}
+
+.about-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 200px 1fr 1.2fr;
+    gap: 50px;
+    align-items: center;
+}
+
+/* ===========================
+   LEFT COLUMN - STATISTICS
+   =========================== */
+.stats-column {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    align-items: center;
+}
+
+.stat-item {
+    text-align: left;
+}
+
+.stat-number {
+    font-size: 48px;
+    font-weight: 700;
+    color: #ffd700;
+    margin-bottom: 8px;
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 14px;
+    font-weight: 400;
+    color: #e6e6e6;
+    line-height: 1.4;
+}
+
+.stat-divider {
+    width: 100%;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* ===========================
+   CENTER COLUMN - IMAGE COLLAGE
+   =========================== */
+.image-collage {
+    display: flex;
+    flex-direction: column;
+    /* gap: 12px; */
+    border-radius: 18px;
+    overflow: hidden;
+    height: 660px;
+}
+
+.collage-image {
+    flex: 1;
+    overflow: hidden;
+    /* border-radius: 18px; */
+}
+
+.collage-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.collage-image:hover img {
+    transform: scale(1.05);
+}
+
+/* ===========================
+   RIGHT COLUMN - CONTENT
+   =========================== */
+.content-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.mini-label {
+    font-size: 13px;
+    font-weight: 400;
+    color: #ffd700;
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+}
+
+.main-heading {
+    font-size: 36px;
+    font-weight: 700;
+    color: #ffd700;
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+.description {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 15px;
+}
+
+.description p {
+    font-size: 15px;
+    font-weight: 400;
+    color: #dcdcdc;
+    line-height: 1.75;
+    max-width: 90%;
+}
+
+/* ===========================
+   INFO BOXES
+   =========================== */
+.info-boxes {
+    background-color: #ffffff;
+    border-radius: 18px;
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.info-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 1;
+}
+
+.info-box .icon {
+    font-size: 32px;
+    color: #333333;
+}
+
+.info-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.info-label {
+    font-size: 13px;
+    font-weight: 400;
+    color: #666666;
+}
+
+.info-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffd700;
+}
+
+.info-label-single {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333333;
+}
+
+.box-divider {
+    width: 1px;
+    height: 50px;
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+/* ===========================
+   BUTTON
+   =========================== */
+.know-more-btn {
+    background-color: #ffd700;
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 14px 36px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    align-self: flex-end;
+    letter-spacing: 0.3px;
+}
+
+.know-more-btn:hover {
+    background-color: #ffd700;
+    box-shadow: 0 6px 20px rgba(214, 180, 106, 0.4);
+    transform: translateY(-2px);
+}
+
+/* ===========================
+   RESPONSIVE DESIGN
+   =========================== */
+
+/* Large Tablet */
+@media (max-width: 1200px) {
+    .about-container {
+        grid-template-columns: 180px 1fr 1fr;
+        gap: 40px;
+    }
+
+    .main-heading {
+        font-size: 36px;
+    }
+
+    .stat-number {
+        font-size: 42px;
+    }
+
+    .image-collage {
+        height: 550px;
+    }
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+    .about-section {
+        padding: 60px 30px;
+    }
+
+    .about-container {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+
+    .stats-column {
+        flex-direction: row;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        gap: 25px;
+    }
+
+    .stat-item {
+        text-align: center;
+        min-width: 140px;
+    }
+
+    .stat-divider {
+        display: none;
+    }
+
+    .image-collage {
+        height: 500px;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .main-heading {
+        font-size: 34px;
+    }
+
+    .description p {
+        max-width: 100%;
+    }
+
+    .know-more-btn {
+        align-self: center;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .about-section {
+        padding: 50px 20px;
+    }
+
+    .about-container {
+        gap: 40px;
+    }
+
+    .stats-column {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .stat-item {
+        text-align: left;
+    }
+
+    .stat-divider {
+        display: block;
+    }
+
+    .stat-number {
+        font-size: 38px;
+    }
+
+    .image-collage {
+        height: 450px;
+    }
+
+    .main-heading {
+        font-size: 28px;
+    }
+
+    .description p {
+        font-size: 14px;
+    }
+
+    .info-boxes {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .info-box {
+        width: 100%;
+    }
+
+    .box-divider {
+        width: 100%;
+        height: 1px;
+    }
+
+    .know-more-btn {
+        width: 100%;
+        align-self: stretch;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+    .about-section {
+        padding: 40px 15px;
+    }
+
+    .stat-number {
+        font-size: 34px;
+    }
+
+    .stat-label {
+        font-size: 13px;
+    }
+
+    .image-collage {
+        height: 400px;
+        gap: 10px;
+    }
+
+    .main-heading {
+        font-size: 24px;
+    }
+
+    .description p {
+        font-size: 13px;
+        line-height: 1.65;
+    }
+
+    .info-box .icon {
+        font-size: 28px;
+    }
+
+    .info-value {
+        font-size: 20px;
+    }
+
+    .info-label-single {
+        font-size: 16px;
+    }
+
+    .know-more-btn {
+        padding: 12px 30px;
+        font-size: 14px;
+    }
+}
+    </style>
+</head>
+
+<body>
+    <section class="about-section">
+        <div class="about-container">
+            <!-- LEFT COLUMN - STATISTICS -->
+            <div class="stats-column">
+                <div class="stat-item">
+                    <h3 class="stat-number">1,100+</h3>
+                    <p class="stat-label">Projects Delivered</p>
+                </div>
+                <div class="stat-divider"></div>
+
+                <div class="stat-item">
+                    <h3 class="stat-number">230+</h3>
+                    <p class="stat-label">Cities Covered</p>
+                </div>
+                <div class="stat-divider"></div>
+
+                <div class="stat-item">
+                    <h3 class="stat-number">25%</h3>
+                    <p class="stat-label">Faster TAT</p>
+                </div>
+                <div class="stat-divider"></div>
+
+                <div class="stat-item">
+                    <h3 class="stat-number">86%</h3>
+                    <p class="stat-label">On Time Delivery</p>
+                </div>
+            </div>
+
+            <!-- CENTER COLUMN - IMAGE COLLAGE -->
+            <div class="image-collage">
+                <div class="collage-image">
+                    <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=600&h=400&fit=crop"
+                        alt="Construction workers">
+                </div>
+                <div class="collage-image">
+                    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&h=400&fit=crop"
+                        alt="Team meeting">
+                </div>
+                <div class="collage-image">
+                    <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600&h=400&fit=crop"
+                        alt="Construction site">
+                </div>
+                <div class="collage-image">
+                    <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=600&h=400&fit=crop"
+                        alt="Workers on site">
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN - CONTENT -->
+            <div class="content-column">
+                <p class="mini-label">About livizone Innovations</p>
+                <h2 class="main-heading">What makes us different?</h2>
+
+                <div class="description">
+                    <p>We have digitally integrated the fit-out supply chain across factories, OEMs, labour
+                        contractors, and architects. This gives us a 360 degree visibility on the project progress,
+                        enables us to plan ahead, and makes us the fastest fit-out contractor in India.</p>
+
+                    <p>Finally, we embrace a full-stack approach, and as a result, we do not subcontract our jobs. We
+                        heavily invest in upskilling the manpower we deploy on our projects and purchase materials
+                        directly from OEMs to ensure better quality and control. This enables us to have better control
+                        over project timelines and work quality.</p>
+                </div>
+
+                <!-- INFO BOXES -->
+                <div class="info-boxes">
+                    <div class="info-box">
+                        <i class="fa-regular fa-building icon"></i>
+                        <div class="info-content">
+                            <p class="info-label">Started In</p>
+                            <p class="info-value">2024</p>
+                        </div>
+                    </div>
+
+                    <div class="box-divider"></div>
+
+                    <div class="info-box">
+                        <i class="fa-solid fa-tag icon"></i>
+                        <div class="info-content">
+                            <p class="info-label-single">20+ Clients</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BUTTON -->
+                <button class="know-more-btn">Know More</button>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>
